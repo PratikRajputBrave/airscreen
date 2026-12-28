@@ -53,6 +53,11 @@ while ret:
     # Read each frame from the webcam
     ret, frame = cap.read()
 
+
+    if not ret or frame is None:
+        print('Camera frame unavailable. Check the webcam connection and permissions.')
+        break
+
     x, y, c = frame.shape
 
     # Flip the frame vertically
@@ -170,4 +175,5 @@ while ret:
 
 # release the webcam and destroy all active windows
 cap.release()
+hands.close()
 cv2.destroyAllWindows()
